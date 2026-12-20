@@ -1,0 +1,595 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1460" width="1840" height="1460" role="img" aria-labelledby="title desc">
+  <title id="title">Summit Outdoor Group – Product Supply Control Tower Workflow</title>
+  <desc id="desc">End-to-end standalone application workflow showing 3-sheet workbook ingestion (Effort Survey excluded), As-Of Date control, 12 deterministic PO Fix checks (including Ex-Factory Before PO Date, Compressed Lead Time, and Early Delay Risk), Exception Queue hover tooltips, Early Vendor Deliveries analytics, server-side free-tier Gemini single/batch email extraction in Mail Sync, deterministic reconciliation rules, Snapshot executive dashboard with Early Delay Watchlist, Manual Approval Panel, safety guardrails, and key assumptions.</desc>
+
+  <defs>
+    <style>
+      .font-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .lane-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; fill: #ffffff; }
+      .box-title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-size: 10.2px; font-weight: 600; fill: #334155; }
+      .box-text { font-size: 9.8px; font-weight: 400; fill: #475569; }
+      .box-mono { font-size: 9.2px; font-weight: 600; fill: #0f766e; }
+      .badge-text { font-size: 9.3px; font-weight: 700; letter-spacing: 0.02em; }
+      .diamond-text { font-size: 10.2px; font-weight: 700; fill: #78350f; }
+      .diamond-sub { font-size: 8.8px; font-weight: 500; fill: #92400e; }
+      .arrow-label { font-size: 9.2px; font-weight: 700; }
+      .footer-title { font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .footer-text { font-size: 9.6px; font-weight: 400; fill: #334155; }
+    </style>
+
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0f766e" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4338ca" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857" />
+    </marker>
+
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background & Outer Frame -->
+  <rect x="0" y="0" width="1840" height="1460" fill="#f8fafc" />
+  <rect x="12" y="12" width="1816" height="1436" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+
+  <!-- ===================== HEADER BANNER ===================== -->
+  <rect x="24" y="20" width="1792" height="86" rx="10" fill="#134e4a" />
+  <rect x="24" y="20" width="8" height="86" rx="4" fill="#2dd4bf" />
+
+  <text x="50" y="55" class="font-sans" font-size="22" font-weight="700" fill="#ffffff">Summit Outdoor Group – Product Supply Control Tower</text>
+  <text x="50" y="79" class="font-sans" font-size="12.2" font-weight="400" fill="#ccfbf1">End-to-End Application Workflow  ·  Decisions, Deterministic Rules, AI Guardrails, Early Deliveries &amp; Key Assumptions</text>
+  <text x="50" y="96" class="font-mono" font-size="9.5" font-weight="600" fill="#5eead4">STANDALONE ARCHITECTURE VISUAL (NOT PART OF APP UI)  ·  UPDATED DEC 2026  ·  VERIFIED ON DEMO WORKBOOK</text>
+
+  <!-- Legend Chips inside header right -->
+  <g transform="translate(1118, 37)">
+    <rect x="0" y="0" width="676" height="52" rx="8" fill="#0f3d3a" stroke="#1f6f69" stroke-width="1" />
+
+    <rect x="14" y="17" width="18" height="18" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.5" />
+    <text x="39" y="30" class="font-sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Deterministic Step</text>
+
+    <rect x="158" y="17" width="18" height="18" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+    <text x="183" y="30" class="font-sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Server-Side AI (Free Tier)</text>
+
+    <polygon points="351,16 362,26 351,36 340,26" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+    <text x="370" y="30" class="font-sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Decision / Rule Gate</text>
+
+    <rect x="504" y="17" width="18" height="18" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" />
+    <text x="529" y="30" class="font-sans" font-size="10.5" font-weight="600" fill="#e2e8f0">Human / Local State</text>
+  </g>
+
+  <!-- ===================== LANE 1: INGESTION ===================== -->
+  <rect x="24" y="120" width="1792" height="178" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="120" width="34" height="178" rx="10" fill="#0f766e" />
+  <rect x="44" y="120" width="14" height="178" fill="#0f766e" />
+  <text x="45" y="209" text-anchor="middle" transform="rotate(-90 45 209)" class="font-sans lane-title">1 · INGESTION</text>
+
+  <!-- 1.1 Upload .xlsx -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="140" width="242" height="98" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6" />
+    <rect x="76" y="140" width="242" height="24" rx="8" fill="#ccfbf1" />
+    <rect x="76" y="154" width="242" height="10" fill="#ccfbf1" />
+    <text x="88" y="156" class="font-sans badge-text" fill="#134e4a">STEP 1.1 · BROWSER UPLOAD</text>
+    <text x="88" y="180" class="font-sans box-title">Upload .xlsx Workbook</text>
+    <text x="88" y="198" class="font-sans box-text">Parsed locally via SheetJS (xlsx)</text>
+    <text x="88" y="213" class="font-sans box-text">Accepts .xlsx only · No DB / no upload</text>
+    <text x="88" y="228" class="font-mono box-mono">Summit Outdoor Group Data Pack.xlsx</text>
+  </g>
+
+  <line x1="318" y1="189" x2="352" y2="189" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 1.2 Decision: Required sheets & columns -->
+  <g filter="url(#shadow)">
+    <polygon points="464,136 576,189 464,242 352,189" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="464" y="181" text-anchor="middle" class="font-sans diamond-text">All 3 Sheets &amp;</text>
+    <text x="464" y="195" text-anchor="middle" class="font-sans diamond-text">Columns Valid?</text>
+    <text x="464" y="211" text-anchor="middle" class="font-sans diamond-sub">Incl. Vendor Master</text>
+    <text x="464" y="222" text-anchor="middle" class="font-sans diamond-sub">header aliases</text>
+  </g>
+
+  <!-- NO branch -> error box -->
+  <line x1="464" y1="242" x2="464" y2="255" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)" />
+  <text x="474" y="253" class="font-sans arrow-label" fill="#b91c1c">NO</text>
+  <rect x="338" y="257" width="252" height="30" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="464" y="276" text-anchor="middle" class="font-sans badge-text" fill="#991b1b">Show Clear Validation Errors (Stop)</text>
+
+  <!-- YES branch -> 1.3 -->
+  <line x1="576" y1="189" x2="616" y2="189" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="588" y="181" class="font-sans arrow-label" fill="#047857">YES</text>
+
+  <!-- 1.3 Parse & Preserve -->
+  <g filter="url(#shadow)">
+    <rect x="618" y="140" width="332" height="98" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" />
+    <rect x="618" y="140" width="332" height="24" rx="8" fill="#e2e8f0" />
+    <rect x="618" y="154" width="332" height="10" fill="#e2e8f0" />
+    <text x="630" y="156" class="font-sans badge-text" fill="#0f172a">STEP 1.3 · PARSE &amp; PRESERVE</text>
+    <text x="630" y="180" class="font-sans box-title">Retain Original Cell Values</text>
+    <text x="630" y="197" class="font-sans box-text">• Consistent date parsing (ISO + raw kept)</text>
+    <text x="630" y="212" class="font-sans box-text">• Never auto-divide suspicious duty rates (&gt; 1.0)</text>
+    <text x="630" y="227" class="font-sans box-text">• Never discard rows with blank cells</text>
+  </g>
+
+  <line x1="950" y1="189" x2="990" y2="189" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 1.4 In-Memory State -->
+  <g filter="url(#shadow)">
+    <rect x="992" y="140" width="366" height="98" rx="8" fill="#f0fdf4" stroke="#047857" stroke-width="1.6" />
+    <rect x="992" y="140" width="366" height="24" rx="8" fill="#dcfce7" />
+    <rect x="992" y="154" width="366" height="10" fill="#dcfce7" />
+    <text x="1004" y="156" class="font-sans badge-text" fill="#065f46">LOCAL BROWSER STATE (READ-ONLY SOURCE)</text>
+    <text x="1004" y="180" class="font-sans box-title">3 Loaded Worksheets (+ Read Me)</text>
+    <text x="1004" y="197" class="font-sans box-text">• PO Lines (300 × 18) · Vendor Master (8 × 9)</text>
+    <text x="1004" y="212" class="font-sans box-text">• Vendor Emails (6 × 4) · Effort Survey excluded</text>
+    <text x="1004" y="227" class="font-mono box-mono" fill="#065f46">Resets on reload · Never mutates originalValues</text>
+  </g>
+
+  <!-- 1.5 As-Of Date Setting -->
+  <g filter="url(#shadow)">
+    <rect x="1394" y="140" width="402" height="98" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.6" />
+    <rect x="1394" y="140" width="402" height="24" rx="8" fill="#fef3c7" />
+    <rect x="1394" y="154" width="402" height="10" fill="#fef3c7" />
+    <text x="1406" y="156" class="font-sans badge-text" fill="#92400e">GLOBAL SETTING · REFERENCE DATE</text>
+    <text x="1406" y="180" class="font-sans box-title">As-Of Date: Custom or Current</text>
+    <text x="1406" y="197" class="font-sans box-text">• Default: Custom → 30 Nov 2026 (matches Read Me)</text>
+    <text x="1406" y="212" class="font-sans box-text">• Current: System date (today) · Synced across views</text>
+    <text x="1406" y="227" class="font-sans box-sub" fill="#92400e">Auto-updates Lane 2A ONLY (does NOT re-run Lane 3)</text>
+  </g>
+
+  <!-- Immutability strip -->
+  <rect x="618" y="257" width="1178" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="634" y="276" class="font-sans box-sub" fill="#334155">Immutability &amp; Privacy Rule:</text>
+  <text x="812" y="276" class="font-sans box-text">The full Excel workbook NEVER leaves the browser. Only a single selected vendor email is sent to Gemini in Lane 3. All original cell values remain immutable.</text>
+
+  <!-- Down connectors from Lane 1 to Lane 2 -->
+  <path d="M 1175 238 L 1175 306 L 564 306 L 564 334" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <path d="M 1595 238 L 1595 306 L 892 306 L 892 334" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-amber)" />
+  <text x="1220" y="302" class="font-sans arrow-label" fill="#b45309">As-Of Date triggers instant Lane 2A re-calculation</text>
+
+  <!-- ===================== LANE 2: PO FIX & EARLY DELIVERIES ===================== -->
+  <rect x="24" y="314" width="1792" height="388" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="314" width="34" height="388" rx="10" fill="#334155" />
+  <rect x="44" y="314" width="14" height="388" fill="#334155" />
+  <text x="45" y="508" text-anchor="middle" transform="rotate(-90 45 508)" class="font-sans lane-title">2 · PO FIX &amp; EARLY DELIVERIES</text>
+
+  <!-- Lane 2 Part A label -->
+  <text x="76" y="331" class="font-sans badge-text" fill="#334155">PART A · 12 DETERMINISTIC VALIDATION CHECKS (PURE TYPESCRIPT · ZERO AI)</text>
+
+  <!-- Rule Card 2.1 -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="338" width="318" height="162" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+    <rect x="76" y="338" width="318" height="24" rx="8" fill="#e2e8f0" />
+    <rect x="76" y="352" width="318" height="10" fill="#e2e8f0" />
+    <text x="88" y="354" class="font-sans badge-text" fill="#1e293b">CHECKS 1–3 · MISSING &amp; DATE RULES</text>
+    <text x="88" y="381" class="font-sans box-sub">1. Conditional Missing Fields:</text>
+    <text x="88" y="395" class="font-sans box-text">• Actual Ex-Factory: flag only if Status = "Shipped"</text>
+    <text x="88" y="409" class="font-sans box-text">• Air Freight Cost: flag only if Ship Mode = "Air"</text>
+    <text x="88" y="427" class="font-sans box-sub">2. Invalid or Inconsistent Date:</text>
+    <text x="88" y="441" class="font-sans box-text">• Unparseable / year typos · Open Planned &lt; As-Of</text>
+    <text x="88" y="455" class="font-sans box-text">• Latest &gt; Planned → Warning (slip ≠ overdue)</text>
+    <text x="88" y="473" class="font-sans box-sub">3. Ex-Factory Before PO Date (Critical):</text>
+    <text x="88" y="487" class="font-sans box-text">• Planned / Latest / Actual Ex-Factory &lt; PO Date</text>
+  </g>
+
+  <!-- Rule Card 2.2 -->
+  <g filter="url(#shadow)">
+    <rect x="410" y="338" width="318" height="162" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+    <rect x="410" y="338" width="318" height="24" rx="8" fill="#e2e8f0" />
+    <rect x="410" y="352" width="318" height="10" fill="#e2e8f0" />
+    <text x="422" y="354" class="font-sans badge-text" fill="#1e293b">CHECKS 4–5 &amp; 10 · VALUES &amp; ALIASES</text>
+    <text x="422" y="381" class="font-sans box-sub">4. Country-Name Inconsistency:</text>
+    <text x="422" y="395" class="font-sans box-text">• VN/VNM/Viet Nam→Vietnam · PRC/CN→China</text>
+    <text x="422" y="409" class="font-sans box-text">• BD→Bangladesh · KH→Cambodia · ID→Indonesia</text>
+    <text x="422" y="427" class="font-sans box-sub">5. Suspicious Duty-Rate Scale (&gt; 1.0):</text>
+    <text x="422" y="441" class="font-sans box-text">• Workbook defines Duty Rate as share of FOB (0–1)</text>
+    <text x="422" y="455" class="font-sans box-text">• Flag &gt; 1.0 Critical; NEVER divide by 100</text>
+    <text x="422" y="473" class="font-sans box-sub">10. Suspicious Numeric Values:</text>
+    <text x="422" y="487" class="font-sans box-text">• Qty ≤ 0 / non-int · FOB ≤ 0 or &gt; $1,000/unit</text>
+  </g>
+
+  <!-- Rule Card 2.3 -->
+  <g filter="url(#shadow)">
+    <rect x="744" y="338" width="318" height="162" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+    <rect x="744" y="338" width="318" height="24" rx="8" fill="#e2e8f0" />
+    <rect x="744" y="352" width="318" height="10" fill="#e2e8f0" />
+    <text x="756" y="354" class="font-sans badge-text" fill="#1e293b">CHECKS 6–9 &amp; 11–12 · KEYS &amp; EARLY SIGNALS</text>
+    <text x="756" y="381" class="font-sans box-sub">6–8. Duplicates &amp; Vendor Master:</text>
+    <text x="756" y="395" class="font-sans box-text">• Duplicate PO / Exact Row (Style ≠ dup) · Missing Vendor</text>
+    <text x="756" y="409" class="font-sans box-text">9. Stale Capacity: &gt;90d Warn · &gt;180d Crit (vs As-Of)</text>
+    <text x="756" y="427" class="font-sans box-sub">11. Compressed Lead Time:</text>
+    <text x="756" y="441" class="font-sans box-text">• (Planned − PO Date) &lt; Quoted Lead Time (days)</text>
+    <text x="756" y="459" class="font-sans box-sub">12. Early Delay Risk (Leading Signals):</text>
+    <text x="756" y="473" class="font-sans box-text">• Load ≥90% · Cap overflow · OTD &lt;80% · Silent vendor</text>
+    <text x="756" y="487" class="font-sans box-text">• Sibling PO slips / prior Air · Open POs due ≤30d</text>
+  </g>
+
+  <line x1="1062" y1="419" x2="1090" y2="419" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+  <!-- 2.4 Decision: Exceptions Found? -->
+  <g filter="url(#shadow)">
+    <polygon points="1194,365 1298,419 1194,473 1090,419" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="1194" y="413" text-anchor="middle" class="font-sans diamond-text">Exceptions</text>
+    <text x="1194" y="428" text-anchor="middle" class="font-sans diamond-text">Flagged?</text>
+  </g>
+
+  <line x1="1194" y1="473" x2="1194" y2="484" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)" />
+  <rect x="1132" y="486" width="124" height="22" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1" />
+  <text x="1194" y="501" text-anchor="middle" class="font-sans badge-text" fill="#065f46">NO · Checks Passed</text>
+
+  <line x1="1298" y1="419" x2="1334" y2="419" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <text x="1308" y="411" class="font-sans arrow-label" fill="#b45309">YES</text>
+
+  <!-- 2.5 Exception Queue & Review -->
+  <g filter="url(#shadow)">
+    <rect x="1336" y="338" width="276" height="162" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+    <rect x="1336" y="338" width="276" height="24" rx="8" fill="#d1fae5" />
+    <rect x="1336" y="352" width="276" height="10" fill="#d1fae5" />
+    <text x="1348" y="354" class="font-sans badge-text" fill="#065f46">HUMAN REVIEW QUEUE (LOCAL)</text>
+    <text x="1348" y="381" class="font-sans box-title">Exception Inspection</text>
+    <text x="1348" y="399" class="font-sans box-text">• @ 30 Nov 2026: 252 (41 Crit · 211 Warn)</text>
+    <text x="1348" y="414" class="font-sans box-text">• @ 19 Dec 2026: 273 (49 Crit · 224 Warn)</text>
+    <text x="1348" y="434" class="font-sans box-sub" fill="#065f46">Queue UX &amp; Decisions (no overwrite):</text>
+    <text x="1348" y="449" class="font-sans box-text">• Hover / Info tooltip explains every exception</text>
+    <text x="1348" y="464" class="font-sans box-text">• Accepted · Rejected · Investigation Required</text>
+    <text x="1348" y="484" class="font-mono box-mono" fill="#065f46">originalValues preserved verbatim</text>
+  </g>
+
+  <line x1="1612" y1="419" x2="1636" y2="419" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 2.6 Export Exceptions CSV -->
+  <g filter="url(#shadow)">
+    <rect x="1638" y="366" width="158" height="106" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5" />
+    <text x="1717" y="392" text-anchor="middle" class="font-sans badge-text" fill="#134e4a">EXPORT</text>
+    <text x="1717" y="413" text-anchor="middle" class="font-sans box-title">Exceptions CSV</text>
+    <text x="1717" y="432" text-anchor="middle" class="font-sans box-text">RFC 4180 quoting</text>
+    <text x="1717" y="446" text-anchor="middle" class="font-sans box-text">Incl. raw, proposed,</text>
+    <text x="1717" y="460" text-anchor="middle" class="font-sans box-text">notes &amp; As-Of Date</text>
+  </g>
+
+  <!-- Subtle horizontal separator inside Lane 2 -->
+  <line x1="76" y1="518" x2="1796" y2="518" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,4" />
+
+  <!-- Lane 2 Part B: COLLAPSIBLE EARLY VENDOR DELIVERIES PANEL -->
+  <text x="76" y="537" class="font-sans badge-text" fill="#065f46">PART B · COLLAPSIBLE EARLY VENDOR DELIVERIES PANEL (TOP OF PO FIX · COLLAPSED BY DEFAULT · ZERO AI)</text>
+
+  <!-- 2.B1 Shipped POs -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="548" width="234" height="114" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5" />
+    <text x="88" y="569" class="font-sans badge-text" fill="#134e4a">STEP 2.B1 · ELIGIBLE ROWS</text>
+    <text x="88" y="589" class="font-sans box-title">Shipped Orders Filter</text>
+    <text x="88" y="607" class="font-sans box-text">• Actual Ex-Factory present &amp; valid</text>
+    <text x="88" y="622" class="font-sans box-text">• Planned Ex-Factory present &amp; valid</text>
+    <text x="88" y="637" class="font-sans box-text">• Non-suspicious date parsing only</text>
+    <text x="88" y="653" class="font-mono box-mono">Demo: 242 shipped orders</text>
+  </g>
+
+  <line x1="310" y1="605" x2="344" y2="605" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 2.B2 Decision Gate: Actual < Planned? -->
+  <g filter="url(#shadow)">
+    <polygon points="452,553 560,605 452,657 344,605" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="452" y="598" text-anchor="middle" class="font-sans diamond-text">Actual &lt; Planned</text>
+    <text x="452" y="612" text-anchor="middle" class="font-sans diamond-text">Ex-Factory?</text>
+    <text x="452" y="628" text-anchor="middle" class="font-sans diamond-sub">daysEarly &gt; 0</text>
+  </g>
+
+  <line x1="452" y1="657" x2="452" y2="668" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-slate)" />
+  <rect x="372" y="670" width="160" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1" />
+  <text x="452" y="685" text-anchor="middle" class="font-sans badge-text" fill="#475569">NO · On-Time / Late (204)</text>
+
+  <line x1="560" y1="605" x2="604" y2="605" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="572" y="597" class="font-sans arrow-label" fill="#047857">YES (38)</text>
+
+  <!-- 2.B3 Decision Gate: Chronologically valid (Actual >= PO Date)? -->
+  <g filter="url(#shadow)">
+    <polygon points="716,553 828,605 716,657 604,605" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="716" y="598" text-anchor="middle" class="font-sans diamond-text">Actual ≥ PO Date?</text>
+    <text x="716" y="612" text-anchor="middle" class="font-sans diamond-sub">(Chronological Validity</text>
+    <text x="716" y="624" text-anchor="middle" class="font-sans diamond-sub">Anti-Distortion Gate)</text>
+  </g>
+
+  <!-- NO branch -> 6 excluded rows -->
+  <line x1="716" y1="657" x2="716" y2="668" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)" />
+  <text x="725" y="667" class="font-sans arrow-label" fill="#b91c1c">NO (6 rows)</text>
+  <rect x="556" y="670" width="320" height="22" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1" />
+  <text x="716" y="685" text-anchor="middle" class="font-sans badge-text" fill="#991b1b">Exclude 2025 Year Typos from KPIs · Flag in Queue</text>
+
+  <!-- YES branch -> 2.B4 -->
+  <line x1="828" y1="605" x2="880" y2="605" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="836" y="597" class="font-sans arrow-label" fill="#047857">YES (32)</text>
+
+  <!-- 2.B4 Collapsed Header Summary Bar -->
+  <g filter="url(#shadow)">
+    <rect x="882" y="548" width="400" height="114" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+    <rect x="882" y="548" width="400" height="24" rx="8" fill="#d1fae5" />
+    <rect x="882" y="562" width="400" height="10" fill="#d1fae5" />
+    <text x="894" y="564" class="font-sans badge-text" fill="#065f46">COLLAPSED HEADER BAR (DEFAULT VIEW)</text>
+    <text x="894" y="588" class="font-sans box-title">4 Inline Summary Metrics (Demo)</text>
+    <text x="894" y="608" class="font-sans box-text">• Early Delivery Rate: <tspan font-weight="700" fill="#065f46">13.2%</tspan> (32 / 242 shipped)</text>
+    <text x="894" y="623" class="font-sans box-text">• Avg. Days Early: <tspan font-weight="700" fill="#0f172a">2.0d</tspan> (mean lead time saved)</text>
+    <text x="894" y="638" class="font-sans box-text">• Total Early Qty: <tspan font-weight="700" fill="#0f172a">173,400 units</tspan></text>
+    <text x="894" y="653" class="font-sans box-text">• FOB Value (Qty × FOB): <tspan font-weight="700" fill="#0f172a">$4,135,734</tspan></text>
+  </g>
+
+  <line x1="1282" y1="605" x2="1322" y2="605" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+  <text x="1285" y="597" class="font-sans arrow-label" fill="#0f766e">Click ▾</text>
+
+  <!-- 2.B5 Expanded Analytics View -->
+  <g filter="url(#shadow)">
+    <rect x="1324" y="548" width="472" height="114" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+    <rect x="1324" y="548" width="472" height="24" rx="8" fill="#ccfbf1" />
+    <rect x="1324" y="562" width="472" height="10" fill="#ccfbf1" />
+    <text x="1336" y="564" class="font-sans badge-text" fill="#134e4a">EXPANDED VIEW (SMOOTH ACCORDION REVEAL)</text>
+    <text x="1336" y="588" class="font-sans box-title">Filters, Breakdown Charts &amp; Top 5 Table</text>
+    <text x="1336" y="606" class="font-sans box-text">• Inline disclosure note for excluded Actual &lt; PO Date rows (6)</text>
+    <text x="1336" y="621" class="font-sans box-text">• Filters: Category &amp; Destination · Updates 4 KPI Cards live</text>
+    <text x="1336" y="636" class="font-sans box-text">• 2-Col Bars: By Category &amp; Top Corridors (Factory → Destination)</text>
+    <text x="1336" y="651" class="font-sans box-text">• Top 5 Table: Duty Rate &gt; 1.0 shown verbatim as <tspan font-weight="700" fill="#b45309">&lt;raw&gt; (suspect)</tspan></text>
+  </g>
+
+  <!-- Note bar under 2.B4/2.B5 -->
+  <rect x="882" y="670" width="914" height="22" rx="5" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+  <text x="896" y="685" class="font-sans box-text" fill="#78350f"><tspan font-weight="700">Why exclude 6 rows?</tspan> Including 2025 year typos (349–365d early) skews Avg. Early from <tspan font-weight="700">2.0d</tspan> to 58.8d. They remain flagged under Ex-Factory Before PO Date in Part A.</text>
+
+  <!-- ===================== LANE 3: MAIL SYNC ===================== -->
+  <rect x="24" y="718" width="1792" height="314" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="718" width="34" height="314" rx="10" fill="#3730a3" />
+  <rect x="44" y="718" width="14" height="314" fill="#3730a3" />
+  <text x="45" y="875" text-anchor="middle" transform="rotate(-90 45 875)" class="font-sans lane-title">3 · MAIL SYNC</text>
+
+  <text x="76" y="736" class="font-sans badge-text" fill="#4338ca">PART A · SERVER-SIDE FREE-TIER GEMINI EXTRACTION (UNVERIFIED VENDOR CLAIM)</text>
+
+  <!-- 3.1 Select email -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="745" width="228" height="100" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5" />
+    <text x="88" y="766" class="font-sans badge-text" fill="#134e4a">STEP 3.1 · SINGLE OR BATCH</text>
+    <text x="88" y="786" class="font-sans box-title">Select or Batch Emails</text>
+    <text x="88" y="803" class="font-sans box-text">Single "Analyse email" or sequential</text>
+    <text x="88" y="817" class="font-sans box-text">"Batch Analyse Pending" (with Stop).</text>
+    <text x="88" y="834" class="font-mono box-mono">Auto-fallback on 429/503 in batch</text>
+  </g>
+
+  <line x1="304" y1="795" x2="340" y2="795" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)" />
+
+  <!-- 3.2 Backend Proxy -->
+  <g filter="url(#shadow)">
+    <rect x="342" y="745" width="246" height="100" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5" />
+    <text x="354" y="766" class="font-sans badge-text" fill="#3730a3">STEP 3.2 · NODE.JS PROXY</text>
+    <text x="354" y="786" class="font-sans box-title">POST /api/wip/analyze-email</text>
+    <text x="354" y="803" class="font-sans box-text">Sends ONLY selected email + metadata.</text>
+    <text x="354" y="817" class="font-sans box-text">API key stays strictly in server.ts</text>
+    <text x="354" y="834" class="font-mono box-mono" fill="#3730a3">Zero browser key exposure</text>
+  </g>
+
+  <line x1="588" y1="795" x2="624" y2="795" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)" />
+
+  <!-- 3.3 Gemini Extraction -->
+  <g filter="url(#shadow)">
+    <rect x="626" y="745" width="294" height="100" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8" />
+    <text x="638" y="766" class="font-sans badge-text" fill="#3730a3">STEP 3.3 · AI EXTRACTION (FREE TIER)</text>
+    <text x="638" y="786" class="font-sans box-title">gemini-3.5-flash-lite</text>
+    <text x="638" y="803" class="font-sans box-text">store: false · Exact 11-key JSON schema</text>
+    <text x="638" y="817" class="font-sans box-text">Missing = null · Split sub-object (3 keys)</text>
+    <text x="638" y="834" class="font-mono box-mono" fill="#3730a3">Treats email as claim, never fact</text>
+  </g>
+
+  <line x1="920" y1="795" x2="952" y2="795" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)" />
+
+  <!-- 3.4 Quota / Availability Gate -->
+  <g filter="url(#shadow)">
+    <polygon points="1048,743 1144,795 1048,847 952,795" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="1048" y="788" text-anchor="middle" class="font-sans diamond-text">Quota / 429</text>
+    <text x="1048" y="803" text-anchor="middle" class="font-sans diamond-text">404 / 503?</text>
+  </g>
+
+  <line x1="1048" y1="847" x2="1048" y2="859" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)" />
+  <text x="1056" y="857" class="font-sans arrow-label" fill="#b91c1c">YES</text>
+  <rect x="920" y="861" width="256" height="30" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="1048" y="880" text-anchor="middle" class="font-sans badge-text" fill="#991b1b">Error + Retry: gemini-4-hydrogen (Free Tier)</text>
+
+  <line x1="1144" y1="795" x2="1182" y2="795" stroke="#047857" stroke-width="2" marker-end="url(#arrow-green)" />
+  <text x="1154" y="787" class="font-sans arrow-label" fill="#047857">NO</text>
+
+  <!-- 3.5 Schema Validation -->
+  <g filter="url(#shadow)">
+    <rect x="1184" y="745" width="308" height="100" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" />
+    <text x="1196" y="766" class="font-sans badge-text" fill="#134e4a">STEP 3.4 · VALIDATE &amp; PREPARE</text>
+    <text x="1196" y="786" class="font-sans box-title">Strict 11-Key JSON Validation</text>
+    <text x="1196" y="803" class="font-sans box-text">• Strips optional ```json fences before parse</text>
+    <text x="1196" y="817" class="font-sans box-text">• Verifies exact 11 keys &amp; types (no hallucination)</text>
+    <text x="1196" y="834" class="font-mono box-mono">Preserves rawJsonText for inspection</text>
+  </g>
+
+  <line x1="1492" y1="795" x2="1528" y2="795" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 3.6 Backend Pre-generated Email Templates -->
+  <g filter="url(#shadow)">
+    <rect x="1530" y="745" width="266" height="100" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" />
+    <text x="1542" y="766" class="font-sans badge-text" fill="#92400e">BACKEND TEMPLATES (NODE.JS)</text>
+    <text x="1542" y="786" class="font-sans box-title">2 Pre-Generated Drafts</text>
+    <text x="1542" y="803" class="font-sans box-text">• Reject email template</text>
+    <text x="1542" y="817" class="font-sans box-text">• Request Clarification template</text>
+    <text x="1542" y="834" class="font-mono box-mono" fill="#92400e">No double "Re:" · Feeds Lane 4</text>
+  </g>
+
+  <!-- Bus connector from 3.5 down to Part B -->
+  <path d="M 1338 845 L 1338 898 L 204 898 L 204 910" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <text x="76" y="894" class="font-sans badge-text" fill="#0f766e">PART B · DETERMINISTIC RECONCILIATION AGAINST LOCAL PO LINES (TYPESCRIPT · ZERO AI)</text>
+
+  <!-- 3.7 PO Matching Decision -->
+  <g filter="url(#shadow)">
+    <polygon points="204,912 320,964 204,1016 88,964" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="204" y="955" text-anchor="middle" class="font-sans diamond-text">PO Number(s)</text>
+    <text x="204" y="969" text-anchor="middle" class="font-sans diamond-text">Cited in Email?</text>
+    <text x="204" y="984" text-anchor="middle" class="font-sans diamond-sub">YES: Exact PO match</text>
+    <text x="204" y="996" text-anchor="middle" class="font-sans diamond-sub">NO: All Open POs/vendor</text>
+  </g>
+
+  <line x1="320" y1="964" x2="394" y2="964" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 3.8 Delay Baseline Decision -->
+  <g filter="url(#shadow)">
+    <polygon points="518,912 642,964 518,1016 394,964" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+    <text x="518" y="955" text-anchor="middle" class="font-sans diamond-text">Delay Baseline</text>
+    <text x="518" y="969" text-anchor="middle" class="font-sans diamond-text">Explicitly Stated?</text>
+    <text x="518" y="984" text-anchor="middle" class="font-sans diamond-sub">YES: Stated / Planned</text>
+    <text x="518" y="996" text-anchor="middle" class="font-sans diamond-sub">NO: Email Sent Date</text>
+  </g>
+
+  <line x1="642" y1="964" x2="684" y2="964" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 3.9 Deterministic Reconciliation Engine -->
+  <g filter="url(#shadow)">
+    <rect x="686" y="910" width="600" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" />
+    <text x="700" y="929" class="font-sans badge-text" fill="#134e4a">STEP 3.5 · IDENTITY &amp; CONTRADICTION CHECKS</text>
+    <text x="700" y="947" class="font-sans box-sub">Vendor Match:</text>
+    <text x="786" y="947" class="font-sans box-text">Checks sheet metadata &amp; extracted body (either mismatch = Critical)</text>
+    <text x="700" y="965" class="font-sans box-sub">Discrepancies:</text>
+    <text x="786" y="965" class="font-sans box-text">• Status contradiction (delay claimed on Shipped PO)</text>
+    <text x="786" y="980" class="font-sans box-text">• On-track contradiction (Mekong: "on track" vs +22–25d tracker POs)</text>
+    <text x="786" y="995" class="font-sans box-text">• Variance mismatch (e.g. Dhaka 14–21d vs +30–36d) · Tracker lag (0d)</text>
+    <text x="786" y="1010" class="font-sans box-text">• Date diff (ignores sent date) · Missing PO in tracker → Critical</text>
+  </g>
+
+  <line x1="1286" y1="964" x2="1328" y2="964" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)" />
+
+  <!-- 3.10 Evidence & Risk Output -->
+  <g filter="url(#shadow)">
+    <rect x="1330" y="912" width="466" height="104" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6" />
+    <text x="1344" y="933" class="font-sans badge-text" fill="#134e4a">STEP 3.6 · EVIDENCE &amp; FINDINGS</text>
+    <text x="1344" y="953" class="font-sans box-title">Risk, Variance &amp; Recommended Action</text>
+    <text x="1344" y="971" class="font-sans box-text">• Risk badge: Critical / Warning / Nominal</text>
+    <text x="1344" y="986" class="font-sans box-text">• Planned / Latest / Actual dates, variance &amp; projected est.</text>
+    <text x="1344" y="1002" class="font-sans box-text">• Preserves raw email + validated JSON + evidence trail</text>
+  </g>
+
+  <!-- Vertical connectors Lane 3 -> Lane 4 -->
+  <path d="M 1563 1016 L 1563 1040 L 1040 1040 L 1040 1070" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)" />
+  <path d="M 1796 795 L 1808 795 L 1808 1040 L 1244 1040 L 1244 1070" fill="none" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-amber)" />
+  <text x="1592" y="1036" class="font-sans arrow-label" fill="#b45309">Pre-generated templates</text>
+
+  <!-- Connector from Lane 2 to Snapshot -->
+  <path d="M 1036 702 L 1036 710 L 68 710 L 68 1152 L 74 1152" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-slate)" />
+
+  <!-- ===================== LANE 4: SNAPSHOT & MANUAL APPROVAL ===================== -->
+  <rect x="24" y="1048" width="1792" height="206" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="1048" width="34" height="206" rx="10" fill="#065f46" />
+  <rect x="44" y="1048" width="14" height="206" fill="#065f46" />
+  <text x="45" y="1151" text-anchor="middle" transform="rotate(-90 45 1151)" class="font-sans lane-title">4 · CONTROL &amp; DECISIONS</text>
+
+  <!-- 4.1 Snapshot Dashboard -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="1072" width="552" height="160" rx="8" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6" />
+    <rect x="76" y="1072" width="552" height="24" rx="8" fill="#ccfbf1" />
+    <rect x="76" y="1086" width="552" height="10" fill="#ccfbf1" />
+    <text x="88" y="1088" class="font-sans badge-text" fill="#134e4a">SNAPSHOT EXECUTIVE DASHBOARD</text>
+    <text x="88" y="1117" class="font-sans box-title">Unified Operational Visibility (Zero Side Effects)</text>
+    <text x="88" y="1137" class="font-sans box-text">• 7 KPIs + Collapsible Alerts &amp; Recent Activity (collapsed by default) above Search bar</text>
+    <text x="88" y="1154" class="font-sans box-text">• Early Delay Watchlist (14d / 30d / All Open): scores leading signals + Batch Mail Sync</text>
+    <text x="88" y="1171" class="font-sans box-text">• Global Filters (below Activity): Vendor · Status · Risk · Category · Live Search</text>
+    <text x="88" y="1188" class="font-sans box-text">• 3-Worksheet Explorer: PO Lines, Vendor Master &amp; Vendor Emails (Effort Survey excluded)</text>
+    <text x="88" y="1210" class="font-mono box-mono">Export PO Snapshot CSV (RFC 4180 · Original cell values + Missing Fields)</text>
+  </g>
+
+  <!-- 4.2 Manual Approval Panel -->
+  <g filter="url(#shadow)">
+    <rect x="664" y="1072" width="750" height="160" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.8" />
+    <rect x="664" y="1072" width="750" height="24" rx="8" fill="#d1fae5" />
+    <rect x="664" y="1086" width="750" height="10" fill="#d1fae5" />
+    <text x="676" y="1088" class="font-sans badge-text" fill="#065f46">MANUAL APPROVAL PANEL (LOCAL DEMO STATE ONLY)</text>
+
+    <rect x="680" y="1108" width="328" height="30" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+    <text x="690" y="1127" class="font-sans box-sub">Editable Field 1: Reviewer Notes</text>
+    <rect x="1020" y="1108" width="378" height="30" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
+    <text x="1030" y="1127" class="font-sans box-sub">Editable Field 2: Email Response (draft only)</text>
+
+    <rect x="680" y="1150" width="228" height="68" rx="6" fill="#059669" />
+    <text x="794" y="1172" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#ffffff">Approve</text>
+    <text x="794" y="1190" text-anchor="middle" class="font-sans" font-size="9.5" fill="#d1fae5">Logs Approved locally</text>
+    <text x="794" y="1204" text-anchor="middle" class="font-sans" font-size="9.5" fill="#d1fae5">Keeps current draft text</text>
+
+    <rect x="925" y="1150" width="228" height="68" rx="6" fill="#dc2626" />
+    <text x="1039" y="1172" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#ffffff">Reject</text>
+    <text x="1039" y="1190" text-anchor="middle" class="font-sans" font-size="9.5" fill="#fee2e2">Logs Rejected locally</text>
+    <text x="1039" y="1204" text-anchor="middle" class="font-sans" font-size="9.5" fill="#fee2e2">Auto-fills Reject template</text>
+
+    <rect x="1170" y="1150" width="228" height="68" rx="6" fill="#d97706" />
+    <text x="1284" y="1172" text-anchor="middle" class="font-sans" font-size="12" font-weight="700" fill="#ffffff">Request clarification</text>
+    <text x="1284" y="1190" text-anchor="middle" class="font-sans" font-size="9.5" fill="#fef3c7">Logs status locally</text>
+    <text x="1284" y="1204" text-anchor="middle" class="font-sans" font-size="9.5" fill="#fef3c7">Auto-fills Clarification template</text>
+  </g>
+
+  <!-- 4.3 Hard Guardrails -->
+  <g filter="url(#shadow)">
+    <rect x="1450" y="1072" width="346" height="160" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+    <rect x="1450" y="1072" width="346" height="24" rx="8" fill="#fee2e2" />
+    <rect x="1450" y="1086" width="346" height="10" fill="#fee2e2" />
+    <text x="1462" y="1088" class="font-sans badge-text" fill="#991b1b">STRICT SAFETY &amp; NON-MUTATION GUARDRAILS</text>
+    <text x="1462" y="1118" class="font-sans box-sub" fill="#7f1d1d">✕  No automatic PO record updates</text>
+    <text x="1462" y="1139" class="font-sans box-sub" fill="#7f1d1d">✕  No emails actually sent to vendors</text>
+    <text x="1462" y="1160" class="font-sans box-sub" fill="#7f1d1d">✕  No external ERP / procurement writes</text>
+    <text x="1462" y="1181" class="font-sans box-sub" fill="#7f1d1d">✕  No paid models, DB, or billing APIs</text>
+    <text x="1462" y="1208" class="font-sans box-text" fill="#7f1d1d">Reload backend template button available</text>
+    <text x="1462" y="1222" class="font-sans box-text" fill="#7f1d1d">Drafts reset automatically on new workbook</text>
+  </g>
+
+  <line x1="1414" y1="1152" x2="1448" y2="1152" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-red)" />
+
+  <!-- ===================== FOOTER: ASSUMPTIONS & BOUNDARIES ===================== -->
+  <rect x="24" y="1272" width="430" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="24" y="1272" width="430" height="6" rx="3" fill="#0f766e" />
+  <text x="40" y="1300" class="font-sans footer-title">A · Data, Duty Rate &amp; Early Delivery Assumptions</text>
+  <text x="40" y="1319" class="font-sans footer-text">• Demo pack (Read Me: 30 Nov 2026); 3 sheets (no Survey).</text>
+  <text x="40" y="1334" class="font-sans footer-text">• Duty Rate &gt; 1.0 = suspect scale error; NEVER divided</text>
+  <text x="40" y="1349" class="font-sans footer-text">  by 100 (shown verbatim as &lt;raw&gt; (suspect) in amber).</text>
+  <text x="40" y="1366" class="font-sans footer-text">• Actual &lt; Planned is NOT flagged as an error; only</text>
+  <text x="40" y="1381" class="font-sans footer-text">  Ex-Factory &lt; PO Date (3 fields) flags Critical.</text>
+  <text x="40" y="1398" class="font-sans footer-text">• Country aliases propose canonical names only; raw kept.</text>
+  <text x="40" y="1415" class="font-sans footer-text">• Vendor emails are unverified claims, not tracker truth.</text>
+
+  <rect x="478" y="1272" width="430" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="478" y="1272" width="430" height="6" rx="3" fill="#3730a3" />
+  <text x="494" y="1300" class="font-sans footer-title">B · AI, Security &amp; Cost Assumptions</text>
+  <text x="494" y="1319" class="font-sans footer-text">• Free-tier Gemini models only: gemini-3.5-flash-lite</text>
+  <text x="494" y="1334" class="font-sans footer-text">  (primary) and gemini-4-hydrogen (fallback retry).</text>
+  <text x="494" y="1351" class="font-sans footer-text">• Non-free-tier models rejected with HTTP 400 on server.</text>
+  <text x="494" y="1368" class="font-sans footer-text">• Free-tier quota limits apply; 429/404/503 handled cleanly.</text>
+  <text x="494" y="1385" class="font-sans footer-text">• API key managed by AI Studio strictly in server.ts.</text>
+  <text x="494" y="1402" class="font-sans footer-text">• Full workbook stays in browser; 1 email sent per call.</text>
+  <text x="494" y="1418" class="font-sans footer-text">• Zero Firebase, Cloud SQL, BigQuery, Vertex AI, or billing.</text>
+
+  <rect x="932" y="1272" width="430" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="932" y="1272" width="430" height="6" rx="3" fill="#b45309" />
+  <text x="948" y="1300" class="font-sans footer-title">C · Delay Timeline &amp; Matching Rules</text>
+  <text x="948" y="1319" class="font-sans footer-text">• No PO number cited → reconcile ALL Open POs for the</text>
+  <text x="948" y="1334" class="font-sans footer-text">  matched vendor.</text>
+  <text x="948" y="1351" class="font-sans footer-text">• No delay start/target date stated → use the email's</text>
+  <text x="948" y="1366" class="font-sans footer-text">  sent date as the baseline reference date.</text>
+  <text x="948" y="1383" class="font-sans footer-text">• Action deadlines (e.g. "approve by 28 Nov") are NOT</text>
+  <text x="948" y="1398" class="font-sans footer-text">  delay baselines; email sent date ignored in date diffs.</text>
+  <text x="948" y="1415" class="font-sans footer-text">• Sheet + body vendor identity BOTH checked (no masking).</text>
+
+  <rect x="1386" y="1272" width="430" height="162" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <rect x="1386" y="1272" width="430" height="6" rx="3" fill="#065f46" />
+  <text x="1402" y="1300" class="font-sans footer-title">D · Persistence, As-Of Scope &amp; Boundaries</text>
+  <text x="1402" y="1319" class="font-sans footer-text">• Workbook, decisions, notes &amp; drafts live in browser</text>
+  <text x="1402" y="1334" class="font-sans footer-text">  memory only (cleared on full page refresh).</text>
+  <text x="1402" y="1351" class="font-sans footer-text">• Changing As-Of Date re-runs PO Fix (Lane 2A)</text>
+  <text x="1402" y="1366" class="font-sans footer-text">  live; does NOT re-run Mail Sync email analysis (Lane 3).</text>
+  <text x="1402" y="1383" class="font-sans footer-text">• Early Deliveries panel compares historical Actual vs</text>
+  <text x="1402" y="1398" class="font-sans footer-text">  Planned dates (independent of As-Of Date setting).</text>
+  <text x="1402" y="1415" class="font-sans footer-text">• Allocation Workbench &amp; Policy Assistant = roadmap only.</text>
+</svg>

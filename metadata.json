@@ -1,0 +1,6 @@
+{
+  "name": "Product Supply Control Tower",
+  "description": "Operational supply chain control tower for outdoor apparel, footwear, and equipment purchasing, vendor delay risk tracking, and PO data quality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
