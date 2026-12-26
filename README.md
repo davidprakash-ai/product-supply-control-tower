@@ -6,7 +6,7 @@ A prototype supply chain control tower for outdoor apparel, footwear and equipme
 
 ## Try it
 
-1. Download [`test/Summit Outdoor Group Data Pack.xlsx`](test/Summit%20Outdoor%20Group%20Data%20Pack.xlsx).
+1. The test demo data file is not included currently.
 2. Open the live prototype and upload the workbook.
 3. Explore **Snapshot**, **PO Fix** and **Mail Sync**.
 
