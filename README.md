@@ -95,4 +95,3 @@ The server accepts only `gemini-3.5-flash-lite` (default) and `gemini-4-hydrogen
 ## More
 
 - [Workflow diagram](summit-control-tower-workflow.svg)
-- [Original AI Studio app](https://ai.studio/apps/64fa4ae8-c969-4bf7-927d-4862ab3a16f0)
